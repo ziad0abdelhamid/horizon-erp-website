@@ -125,37 +125,23 @@ export default function Home() {
 
   const testimonials = [
     {
-      name: "Sarah Johnson",
+      name: "Fernanda Lopez",
       role: "Inventory Manager",
-      company: "Northbridge Retail Group",
+      company: "Golden Plaza Distributors Group",
       text: "Inventory accuracy has improved noticeably, and we’ve reduced manual stock reconciliation across our stores.",
       image: "👩‍💼",
     },
     {
-      name: "Michael Chen",
-      role: "Operations Lead",
-      company: "Vertex Supply Chain Solutions",
+      name: "Viktor Petrov",
+      role: "Operations Manager",
+      company: "Camouflage Wholesale Inc",
       text: "We now have much clearer visibility across warehouses, which has helped reduce delays and improve planning.",
       image: "👨‍💼",
     },
     {
-      name: "Lisa Martinez",
-      role: "Procurement Manager",
-      company: "BluePeak Distribution",
-      text: "Procurement cycles are more predictable now. The system gives us reliable real-time stock data.",
-      image: "👩‍🏫",
-    },
-    {
-      name: "David Kim",
-      role: "Warehouse Supervisor",
-      company: "Apex Logistics Group",
-      text: "Order picking errors dropped significantly after we centralized inventory tracking.",
-      image: "👨‍🔧",
-    },
-    {
-      name: "Emma Wilson",
-      role: "Supply Chain Analyst",
-      company: "Stratos Commerce Ltd",
+      name: "Ahmed El-Chiwy",
+      role: "Senior Sales Engineer",
+      company: "El Chiwy Groups",
       text: "The dashboards make it easy to track performance metrics and identify bottlenecks quickly.",
       image: "👩‍💻",
     },
@@ -168,7 +154,7 @@ export default function Home() {
       <Header />
 
       {/* Hero Section */}
-      <section className="relative min-h-screen pt-32 pb-24 flex items-center overflow-hidden bg-white">
+      <section className="relative min-h-screen pt-32 pb-24 flex items-center overflow-hidden bg-white" id="hero">
         {/* Animated background elements */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <motion.div
@@ -280,28 +266,6 @@ export default function Home() {
               </motion.div>
 
               {/* Stats */}
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.6 }}
-                className="grid grid-cols-3 gap-8 pt-12 border-t border-gray-200"
-              >
-                {[
-                  { label: "Companies", value: "5,000+" },
-                  { label: "Countries", value: "45+" },
-                  { label: "Uptime", value: "99.9%" },
-                ].map((stat, i) => (
-                  <motion.div
-                    key={i}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.6 + i * 0.1 }}
-                  >
-                    <p className="text-4xl font-bold linear-text">{stat.value}</p>
-                    <p className="text-sm text-gray-600 mt-2">{stat.label}</p>
-                  </motion.div>
-                ))}
-              </motion.div>
             </div>
 
             {/* Right Mockup */}
@@ -335,7 +299,7 @@ export default function Home() {
                 className="absolute -bottom-6 -left-6 bg-white p-4 rounded-lg shadow-2xl max-w-xs"
               >
                 <p className="text-sm font-semibold text-gray-900">Real-time Inventory</p>
-                <p className="text-2xl font-bold linear-text">12,540 units</p>
+                <p className="text-2xl font-bold linear-text">30,000+ Units</p>
               </motion.div>
             </motion.div>
           </motion.div>

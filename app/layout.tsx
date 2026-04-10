@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import ScrollToTop from "./components/ScrollToTop";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -21,13 +22,13 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://Horizon Global Solutions ERP.com",
+    url: "https://horizon-erp-website.vercel.app/",
     siteName: "Horizon Global Solutions ERP",
     title: "Horizon Global Solutions ERP - Modern ERP Solution",
     description: "Enterprise inventory management and sales tracking system",
     images: [
       {
-        url: "https://Horizon Global Solutions ERP.com/og-image.png",
+        url: "https://horizon-erp-website.vercel.app/logo.png",
         width: 1200,
         height: 630,
         alt: "Horizon Global Solutions ERP",
@@ -49,15 +50,18 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased scroll-smooth`}
     >
       <head>
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+        <meta name="theme-color" content="#7c3aed" />
       </head>
-      <body className="min-h-screen flex flex-col bg-white text-gray-900">
+      <body className="min-h-screen flex flex-col bg-white text-gray-900 antialiased">
         {children}
+        <ScrollToTop />
       </body>
     </html>
   );
 }
+

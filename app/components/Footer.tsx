@@ -1,170 +1,190 @@
 "use client";
 
-import Link from "next/link";
-import { Facebook, Twitter, Linkedin, Mail, Phone, MapPin } from "lucide-react";
+import { Mail, Phone, MapPin, Github, Linkedin, Twitter, CheckCircle, Zap } from "lucide-react";
 import { motion } from "framer-motion";
+import Image from "next/image";
+import { useState, useEffect } from "react";
 
 export default function Footer() {
-    const footerLinks = {
-        Product: [
-            { name: "Features", href: "#features" },
-            { name: "Pricing", href: "#pricing" },
-            { name: "Security", href: "#" },
-            { name: "Integrations", href: "#" },
-        ],
-        Company: [
-            { name: "About Us", href: "#" },
-            { name: "Blog", href: "#" },
-            { name: "Careers", href: "#" },
-            { name: "Contact", href: "#contact" },
-        ],
-        Resources: [
-            { name: "Documentation", href: "#" },
-            { name: "API Reference", href: "#" },
-            { name: "Community", href: "#" },
-            { name: "Support", href: "#" },
-        ],
-        Legal: [
-            { name: "Privacy Policy", href: "#" },
-            { name: "Terms of Service", href: "#" },
-            { name: "Cookie Policy", href: "#" },
-            { name: "GDPR Compliance", href: "#" },
-        ],
+    const currentYear = new Date().getFullYear();
+    const [hoveredLink, setHoveredLink] = useState<string | null>(null);
+    const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+
+    useEffect(() => {
+        const handleMouseMove = (e: MouseEvent) => {
+            setMousePosition({ x: e.clientX, y: e.clientY });
+        };
+
+        window.addEventListener("mousemove", handleMouseMove);
+        return () => window.removeEventListener("mousemove", handleMouseMove);
+    }, []);
+
+    const socialLinks = [
+        { icon: Github, href: "#", label: "GitHub" },
+        { icon: Linkedin, href: "#", label: "LinkedIn" },
+        { icon: Twitter, href: "#", label: "Twitter" },
+    ];
+
+    const footerLinks = [
+        { title: "Product", links: [{ label: "Features", href: "#features" }, { label: "Pricing", href: "#pricing" }, { label: "Security", href: "#" }] },
+    ];
+
+    const containerVariants = {
+        hidden: { opacity: 0 },
+        visible: {
+            opacity: 1,
+            transition: { staggerChildren: 0.1, delayChildren: 0.2 },
+        },
     };
 
-    const currentYear = new Date().getFullYear();
+    const itemVariants = {
+        hidden: { opacity: 0, y: 20 },
+        visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
+    };
 
     return (
-        <footer className="bg-gray-900 text-white pt-20 pb-10">
-            <div className="container-max">
-                {/* Main Footer */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-16">
-                    {/* Brand Section */}
+        <footer className="relative overflow-hidden bg-linear-to-b from-gray-900 via-gray-950 to-black text-white">
+            {/* Animated Background Elements */}
+            <div className="absolute inset-0 overflow-hidden pointer-events-none">
+                <motion.div
+                    animate={{ y: [0, -30, 0], opacity: [0.3, 0.1, 0.3] }}
+                    transition={{ duration: 8, repeat: Infinity }}
+                    className="absolute top-0 right-0 w-96 h-96 bg-purple-600 rounded-full blur-3xl opacity-10"
+                />
+                <motion.div
+                    animate={{ y: [0, 30, 0], opacity: [0.3, 0.1, 0.3] }}
+                    transition={{ duration: 10, repeat: Infinity }}
+                    className="absolute bottom-0 left-0 w-96 h-96 bg-blue-600 rounded-full blur-3xl opacity-10"
+                />
+            </div>
+
+            <div className="relative z-10">
+                {/* Main Footer Content */}
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-28">
+
+                    {/* Brand Section - Ultra Unique */}
                     <motion.div
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={{ opacity: 0, y: 30 }}
                         whileInView={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.5 }}
                         viewport={{ once: true }}
-                        className="lg:col-span-1"
+                        transition={{ duration: 0.7 }}
+                        className="mb-16 sm:mb-20 lg:mb-24"
                     >
-                        <motion.div
-                            whileHover={{ scale: 1.05 }}
-                            className="flex items-center gap-2 mb-6"
-                        >
-                            <div className="w-8 h-8 p-4 bg-linear-to-br from-purple-600 to-blue-600 rounded-lg flex items-center justify-center text-white font-black text-xs">
-                                ERP
-                            </div>
-                            <span className="text-xl font-bold">Horizon Global Solutions</span>
-                        </motion.div>
-                        <p className="text-gray-400 text-sm mb-8 leading-relaxed">
-                            Modern ERP solution for inventory, sales, and business operations.
-                        </p>
-                        <div className="flex gap-4">
-                            {[
-                                { icon: Facebook, href: "#" },
-                                { icon: Twitter, href: "#" },
-                                { icon: Linkedin, href: "#" },
-                            ].map((social, i) => (
-                                <motion.a
-                                    key={i}
-                                    href={social.href}
-                                    whileHover={{ scale: 1.25, y: -4 }}
-                                    className="w-11 h-11 bg-gray-800 hover:bg-purple-600 rounded-lg flex items-center justify-center transition-colors"
-                                >
-                                    <social.icon size={20} />
-                                </motion.a>
-                            ))}
+                        <div className="flex flex-col items-center text-center mb-8 sm:mb-12">
+                            {/* Large Logo Container */}
+                            <motion.div
+                                whileHover={{ scale: 1.08, rotate: 5 }}
+                                transition={{ duration: 0.4 }}
+                                className="mb-6 sm:mb-8"
+                            >
+                                <div className="relative w-32 h-32 sm:w-40 sm:h-40 lg:w-48 lg:h-48">
+                                    {/* Animated Background Glow */}
+                                    <motion.div
+                                        animate={{ rotate: 360 }}
+                                        transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+                                        className="absolute inset-0 bg-linear-to-r from-purple-600 via-blue-600 to-purple-600 rounded-2xl blur-2xl opacity-30"
+                                    />
+
+                                    {/* Logo Background */}
+                                    <div className="absolute inset-0 bg-linear-to-br from-purple-600 via-blue-600 to-purple-700 rounded-2xl p-1 overflow-hidden">
+                                        <div className="bg-gray-950 rounded-2xl w-full h-full flex items-center justify-center">
+                                            <Image
+                                                src="/logo.png"
+                                                alt="Horizon Global Solutions"
+                                                width={200}
+                                                height={200}
+                                                className="object-contain w-4/5 h-4/5 drop-shadow-2xl"
+                                            />
+                                        </div>
+                                    </div>
+                                </div>
+                            </motion.div>
+
+                            {/* Brand Text */}
+                            <motion.div variants={itemVariants} className="space-y-3">
+
+                                <p className="text-gray-300 text-sm sm:text-base lg:text-lg max-w-lg mx-auto leading-relaxed">
+                                    Enterprise-grade inventory management and operations platform trusted by leading businesses worldwide.
+                                </p>
+                            </motion.div>
                         </div>
+
+                        {/* Trust Badges */}
+                        <motion.div
+                            variants={containerVariants}
+                            initial="hidden"
+                            whileInView="visible"
+                            viewport={{ once: true }}
+                            className="grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6 max-w-2xl mx-auto mt-8 sm:mt-12"
+                        >
+                            {[
+                                { icon: CheckCircle, text: "Enterprise Ready" },
+                                { icon: Zap, text: "Lightning Fast" },
+                                { icon: CheckCircle, text: "24/7 Support" },
+                            ].map((badge, idx) => {
+                                const Icon = badge.icon;
+                                return (
+                                    <motion.div
+                                        key={idx}
+                                        variants={itemVariants}
+                                        whileHover={{ scale: 1.05, y: -5 }}
+                                        className="flex flex-col items-center gap-2 p-3 sm:p-4 rounded-lg bg-white/5 border border-white/10 hover:border-purple-500/30 transition-all"
+                                    >
+                                        <Icon size={20} className="text-purple-400" />
+                                        <span className="text-xs sm:text-sm font-medium text-gray-300 text-center">{badge.text}</span>
+                                    </motion.div>
+                                );
+                            })}
+                        </motion.div>
                     </motion.div>
 
-                    {/* Link Sections */}
-                    {/* {Object.entries(footerLinks).map(([category, links], idx) => (
+
+                    {/* Bottom Section */}
+                    <motion.div
+                        initial={{ opacity: 0 }}
+                        whileInView={{ opacity: 1 }}
+                        viewport={{ once: true }}
+                        className="flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-3"
+                    >
+                        {/* Copyright */}
+                        <motion.p
+                            whileHover={{ x: 5 }}
+                            className="text-xs sm:text-sm text-gray-400 text-center sm:text-left order-2 sm:order-1"
+                        >
+                            © {currentYear} <span className="text-purple-400 font-semibold">Horizon Global Solutions</span>. All rights reserved.
+                        </motion.p>
+
+                        {/* Social Links */}
                         <motion.div
-                            key={category}
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.5, delay: idx * 0.1 }}
+                            variants={containerVariants}
+                            initial="hidden"
+                            whileInView="visible"
                             viewport={{ once: true }}
+                            className="flex items-center gap-3 sm:gap-4 order-1 sm:order-2"
                         >
-                            <h4 className="font-semibold mb-6 text-white text-lg">{category}</h4>
-                            <ul className="space-y-4">
-                                {links.map((link) => (
-                                    <motion.li
-                                        key={link.name}
-                                        whileHover={{ x: 4 }}
+                            {socialLinks.map((social, idx) => {
+                                const Icon = social.icon;
+                                return (
+                                    <motion.a
+                                        key={idx}
+                                        variants={itemVariants}
+                                        href={social.href}
+                                        whileHover={{ scale: 1.2, rotate: 10 }}
+                                        whileTap={{ scale: 0.9 }}
+                                        className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-linear-to-r from-purple-600/20 to-blue-600/20 border border-purple-500/30 flex items-center justify-center text-gray-300 hover:text-white hover:border-purple-500/60 group transition-all"
+                                        title={social.label}
                                     >
-                                        <Link
-                                            href={link.href}
-                                            className="text-gray-400 hover:text-purple-400 transition-colors text-sm font-medium"
-                                        >
-                                            {link.name}
-                                        </Link>
-                                    </motion.li>
-                                ))}
-                            </ul>
+                                        <Icon size={18} className="group-hover:text-purple-400 transition-colors" />
+                                    </motion.a>
+                                );
+                            })}
                         </motion.div>
-                    ))} */}
-                </div>
-
-                {/* Contact Info */}
-                <motion.div
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    transition={{ duration: 0.5, delay: 0.3 }}
-                    viewport={{ once: true }}
-                    className="border-t border-gray-800 pt-12 mb-12"
-                >
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-                        <motion.div
-                            whileHover={{ y: -4 }}
-                            className="flex items-start gap-4"
-                        >
-                            <Mail className="text-purple-500 mt-1 shrink-0" size={22} />
-                            <div>
-                                <p className="text-xs text-gray-500 uppercase tracking-wide mb-2">Email</p>
-                                <a
-                                    href="mailto:ziad0abdelhamid@gmail.com"
-                                    className="text-white hover:text-purple-400 transition-colors font-medium"
-                                >
-                                    Horizon Global Solutions Management
-                                </a>
-                            </div>
-                        </motion.div>
-                        <motion.div
-                            whileHover={{ y: -4 }}
-                            className="flex items-start gap-4"
-                        >
-                            <Phone className="text-purple-500 mt-1 shrink-0" size={22} />
-                            <div>
-                                <p className="text-xs text-gray-500 uppercase tracking-wide mb-2">Phone</p>
-                                <a
-                                    href="tel:+201155835423"
-                                    className="text-white hover:text-purple-400 transition-colors font-medium"
-                                >
-                                    +20 (115) 583 5423
-                                </a>
-                            </div>
-                        </motion.div>
-                        <motion.div
-                            whileHover={{ y: -4 }}
-                            className="flex items-start gap-4"
-                        >
-                            <MapPin className="text-purple-500 mt-1 shrink-0" size={22} />
-                            <div>
-                                <p className="text-xs text-gray-500 uppercase tracking-wide mb-2">Location</p>
-                                <p className="text-white font-medium">Alexandria, EG</p>
-                            </div>
-                        </motion.div>
-                    </div>
-                </motion.div>
-
-                {/* Bottom Bar */}
-                <div className="border-t border-gray-800 pt-10 flex flex-col md:flex-row items-center justify-between">
-                    <p className="text-gray-400 text-sm mb-6 md:mb-0">
-                        © {currentYear} Horizon Global Solutions ERP. All rights reserved.
-                    </p>
+                    </motion.div>
                 </div>
             </div>
+
+            {/* Bottom Accent Line */}
+            <div className="h-1 bg-linear-to-r from-purple-600 via-blue-600 to-purple-600 opacity-30" />
         </footer>
     );
 }
